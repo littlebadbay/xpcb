@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Create a New Story
+{% endblock %}
+
+{% block content %}
+  <h1>Create a New Story</h1>
+  <p>Enter a short prompt, and we'll generate a story with pictures for you!</p>
+  <form method="POST" action="{{ url_for('create') }}">
+    {{ form.csrf_token }}
+    <div class="mb-3">
+      {{ form.title.label(class="form-label") }}
+      {{ form.title(class="form-control") }}
+    </div>
+    <div class="mb-3">
+      {{ form.prompt.label(class="form-label") }}
+      {{ form.prompt(class="form-control", rows=3) }}
+    </div>
+    <button type="submit" class="btn btn-primary">Generate Story</button>
+  </form>
+{% endblock %}

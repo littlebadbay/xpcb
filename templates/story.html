@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ story.title }}
+{% endblock %}
+
+{% block content %}
+  <h1>{{ story.title }}</h1>
+  <p><em>Prompt: {{ story.prompt }}</em></p>
+  <hr>
+
+  {% for page in story.pages|sort(attribute='page_number') %}
+    <div class="row mb-4">
+      <div class="col-md-6">
+        {% if page.image_url %}
+          <img src="{{ url_for('static', filename=page.image_url) }}" class="img-fluid" alt="Page image">
+        {% else %}
+          <div class="bg-light d-flex align-items-center justify-content-center" style="height: 300px;">
+            <p>No image generated for this page.</p>
+          </div>
+        {% endif %}
+      </div>
+      <div class="col-md-6">
+        <p>{{ page.text }}</p>
+      </div>
+    </div>
+    <hr>
+  {% endfor %}
+
+  <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to all stories</a>
+{% endblock %}
